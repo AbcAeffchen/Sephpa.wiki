@@ -1,0 +1,22 @@
+.. 18.04.2020 09:38:28
+
+About Sephpa
+============
+
+**Sephpa** [sefa] is a PHP class that creates SEPA XML files. The created XML files fulfill the specifications of Electronic Banking Internet Communication Standard (EBICS).
+
+Supported file versions
+-----------------------
+
+* SEPA Credit Transfer
+
+   - pain.001.001.03
+   - pain.001.002.03
+   - pain.001.003.03
+
+* SEPA Direct Debit
+
+   - pain.008.001.02
+   - pain.008.001.02.austrian.003
+   - pain.008.002.02
+   - pain.008.003.02

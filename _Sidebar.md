@@ -7,7 +7,7 @@
 * [Credits](https://github.com/AbcAeffchen/Sephpa/wiki/Credits)
 * [License](https://github.com/AbcAeffchen/Sephpa/wiki/License)
 
-## Creating a SEPA file
+## Creating SEPA files
 
 * [Disclaimer](https://github.com/AbcAeffchen/Sephpa/wiki/Disclaimer)
 * [Credit Transfer](https://github.com/AbcAeffchen/Sephpa/wiki/Credit-transfer)

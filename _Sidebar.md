@@ -1,4 +1,4 @@
-# About Sephpa
+## About Sephpa
 
 * [Home](https://github.com/AbcAeffchen/Sephpa/wiki)
 * [Supported file versions](https://github.com/AbcAeffchen/Sephpa/wiki/Supported-file-versions)
@@ -7,7 +7,7 @@
 * [Credits](https://github.com/AbcAeffchen/Sephpa/wiki/Credits)
 * [License](https://github.com/AbcAeffchen/Sephpa/wiki/License)
 
-# Creating a SEPA file
+## Creating a SEPA file
 
 * [Credit Transfer](https://github.com/AbcAeffchen/Sephpa/wiki/Credit-transfer)
 * [Direct Debit](https://github.com/AbcAeffchen/Sephpa/wiki/Direct-debit)

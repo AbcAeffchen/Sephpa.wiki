@@ -9,5 +9,6 @@
 
 ## Creating a SEPA file
 
+* [Disclaimer](https://github.com/AbcAeffchen/Sephpa/wiki/Disclaimer)
 * [Credit Transfer](https://github.com/AbcAeffchen/Sephpa/wiki/Credit-transfer)
 * [Direct Debit](https://github.com/AbcAeffchen/Sephpa/wiki/Direct-debit)

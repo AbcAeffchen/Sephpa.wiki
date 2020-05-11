@@ -1,10 +1,9 @@
-Sephpa was created for PHP 5.6, 7.0, 7.1, 7.2 and HHVM and requires:
+Sephpa fully supports new PHP versions 7.2, 7.3, 7.4. and requires:
 
 * [SepaUtilities 1.2.4+](https://github.com/AbcAeffchen/SepaUtilities)
 * [SimpleXML](http://php.net/manual/en/book.simplexml.php)
 
-Sephpa should also work with PHP <5.6, but since this versions are very old and don't get any security updates, it is strongly recommended not to use PHP older than 5.6.
+Additionally, for multi file downloads and documentation files, you need:
 
-If you want to download correctly sorted files, you also need the zip library and for documentation files you need:
-
+* [ZIP library](http://php.net/manual/en/book.zip.php)
 * [SepaDocumentor](https://github.com/AbcAeffchen/SepaDocumentor)

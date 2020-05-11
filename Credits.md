@@ -1,0 +1,1 @@
+Thanks to [Hermann Herz](https://github.com/Heart1010) who supported me debugging and with great ideas to improve Sephpa and SepaUtilities.

@@ -50,11 +50,15 @@ require PROJECT_ROOT . '/vendor/Sephpa/src/autoloader.php';
 require PROJECT_ROOT . '/vendor/abcaeffchen/sepa-utilities/src/SepaUtilities.php';
 ```
 
-You need to define PROJECT_ROOT by yourself.
+You need to define `PROJECT_ROOT` by yourself.
 
 ## Documentation Module
 
-Sephpa uses SepaDocumentor to create File Routing Slips and Control Lists. If you are interested in this files you need to add:
+Sephpa uses **SepaDocumentor** to create File Routing Slips and Control Lists:
+
+* [SepaDocumentor](https://github.com/AbcAeffchen/SepaDocumentor)
+
+If you are interested in this files you need to add:
 
 ```js
 {

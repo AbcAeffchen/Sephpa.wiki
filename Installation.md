@@ -58,7 +58,7 @@ Sephpa uses **SepaDocumentor** to create File Routing Slips and Control Lists:
 
 * [SepaDocumentor](https://github.com/AbcAeffchen/SepaDocumentor)
 
-If you are interested in this files you need to add:
+If you are interested in these files you need to add the code below, to your composer file or download it from the website and make it available to Sephpa.
 
 ```js
 {
@@ -67,5 +67,3 @@ If you are interested in this files you need to add:
     }
 }
 ```
-
-to your composer file or download it from the website and make it available to Sephpa.

@@ -43,6 +43,7 @@ $creditTransferCollection = $creditTransferFile->addCollection([
 
 ### You can add as many payments as you want to each collection.
 
+```php
 $creditTransferCollection->addPayment([
 
 	// required information about the creditor
@@ -57,3 +58,4 @@ $creditTransferCollection->addPayment([
 	//'purp'      => ,                      // Do not use this if you do not know how. For further information read the SEPA documentation
 	'rmtInf'    => 'Remittance Information' // unstructured information about the remittance (max 140 characters)
 ]);
+```

@@ -1,4 +1,4 @@
-# Composer
+## Composer
 
 Just add:
 
@@ -12,7 +12,7 @@ Just add:
 
 to your composer.json and include the Composer autoloader to your script.
 
-# Direct download
+## Direct download
 
 You can download Sephpa from this GitHub page. Make sure you also download SepaUtilities. You should store the files in a structure that looks like this:
 
@@ -47,7 +47,7 @@ require PROJECT_ROOT . '/vendor/abcaeffchen/sepa-utilities/src/SepaUtilities.php
 
 You need to define PROJECT_ROOT by yourself.
 
-# Documentation Module
+## Documentation Module
 
 Sephpa uses SepaDocumentor to create File Routing Slips and Control Lists. If you are interested in this files you need to add:
 

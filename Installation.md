@@ -14,7 +14,7 @@ to your composer.json and include the Composer autoloader to your script.
 
 ## Direct download
 
-You can download Sephpa from this GitHub page. Make sure you also download SepaUtilities:
+You can download **Sephpa** from this GitHub page. Make sure you also download **SepaUtilities**:
 
 * [Sephpa](https://github.com/AbcAeffchen/Sephpa/releases)
 * [SepaUtilities](https://github.com/AbcAeffchen/SepaUtilities/releases)

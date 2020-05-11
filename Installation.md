@@ -1,6 +1,7 @@
 # Composer
 
-Just add
+Just add:
+
 ```js
 {
     "require": {
@@ -8,11 +9,13 @@ Just add
     }
 }
 ```
+
 to your composer.json and include the Composer autoloader to your script.
 
 # Direct download
 
 You can download Sephpa from this GitHub page. Make sure you also download SepaUtilities. You should store the files in a structure that looks like this:
+
 ```
 your project root
 ├── your_code
@@ -22,24 +25,32 @@ your project root
     ├── SepaUtilities   (the SepaUtilities files go here)
     └── ...
 ```
-In your code you can include the Sephpa autoloader by including the file
+
+In your code you can include the Sephpa autoloader by including the file:
+
 ```php
 vendor/Sephpa/src/autoloader.php
 ```
-You also need to include the SepaUtilities file which should be
+
+You also need to include the SepaUtilities file which should be:
+
 ```php
 vendor/SepaUtilities/src/SepaUtilities.php
 ```
+
 In total your code should look something like this:
+
 ```php
 require PROJECT_ROOT . '/vendor/Sephpa/src/autoloader.php';
 require PROJECT_ROOT . '/vendor/abcaeffchen/sepa-utilities/src/SepaUtilities.php';
 ```
+
 You need to define PROJECT_ROOT by yourself.
 
 # Documentation Module
 
-Sephpa uses SepaDocumentor to create File Routing Slips and Control Lists. If you are interested in this files you need to add
+Sephpa uses SepaDocumentor to create File Routing Slips and Control Lists. If you are interested in this files you need to add:
+
 ```js
 {
     "require": {
@@ -47,4 +58,5 @@ Sephpa uses SepaDocumentor to create File Routing Slips and Control Lists. If yo
     }
 }
 ```
+
 to your composer file or download it from the website and make it available to Sephpa.

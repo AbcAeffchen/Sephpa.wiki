@@ -1,1 +1,0 @@
-Licensed under the LGPL v3.0 License.

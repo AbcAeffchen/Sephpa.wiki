@@ -13,5 +13,5 @@
 
 ## Examples
 
-* [Direct Debit](https://github.com/AbcAeffchen/Sephpa/wiki/Direct-Debit-Example)
 * [Credit Transfer](https://github.com/AbcAeffchen/Sephpa/wiki/Credit-Transfer-Example)
+* [Direct Debit](https://github.com/AbcAeffchen/Sephpa/wiki/Direct-Debit-Example)

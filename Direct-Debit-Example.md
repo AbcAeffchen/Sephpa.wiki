@@ -5,9 +5,9 @@ require_once __DIR__ . '/../src/autoloader.php';
 require_once __DIR__ . '/../src/Sephpa.php';
 
 $directDebitFile = new AbcAeffchen\Sephpa\SephpaDirectDebit(
-    'Crédit Société S.A.', 
-    '2004180913-325562255',
-    AbcAeffchen\Sephpa\SephpaDirectDebit::SEPA_PAIN_008_001_02
+	'Crédit Société S.A.', 
+	'2004180913-325562255',
+	AbcAeffchen\Sephpa\SephpaDirectDebit::SEPA_PAIN_008_001_02
 );
 
 $directDebitCollection = $directDebitFile->addCollection([

@@ -12,8 +12,8 @@ $directDebitFile = new SephpaCreditTransfer(
 
 | Parameter     | Description                   |
 |:--------------|:------------------------------|
-| InitgPty / Nm | Initiating Party / Name       |
-| MsgId         | Message Identification        |
+| initgPty / Nm | Initiating Party / Name       |
+| msgId         | Message Identification        |
 | -             | ISO 20022 XML Message version |
 
 ## Payment collection
@@ -21,7 +21,7 @@ $directDebitFile = new SephpaCreditTransfer(
 ```php
 $creditTransferCollection = $creditTransferFile->addCollection([
 	'pmtInfId'	=> 'B325562255',
-	'cdtr'		=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
+	'dbtr'		=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
 	'iban'		=> 'FR2030003000502379126724C76'
 ]);
 ```
@@ -31,7 +31,7 @@ $creditTransferCollection = $creditTransferFile->addCollection([
 | Parameter | Description                        |
 |:----------|:-----------------------------------|
 | pmtInfId  | Payment Information Identification |
-| cdtr      | Creditor                           |
+| dbtr      | Debtor                             |
 | iban      | IBAN                               |
 
 ### Optional parameters
@@ -41,7 +41,8 @@ $creditTransferCollection = $creditTransferFile->addCollection([
 | bic         | BIC                      |
 | ccy         | Currency                 |
 | btchBookg   | Batch Booking            |
-| ReqdExctnDt | Requested Execution Date |
+| reqdExctnDt | Requested Execution Date |
+| ultmtDbtr   | Ultimate Debtor          |
 
 ## Payment data
 
@@ -68,6 +69,6 @@ $directDebitCollection->addPayment([
 | Parameter | Description            |
 |:----------|:-----------------------|
 | bic       | BIC                    |
-| UltmtCdtr | Ultimate Creditor      |
+| ultmtCdtr | Ultimate Creditor      |
 | purp      | Purpose                |
 | rmtInf    | Remittance Information |

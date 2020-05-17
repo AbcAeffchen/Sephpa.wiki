@@ -25,7 +25,6 @@ $directDebitCollection = $directDebitFile->addCollection([
 	'seqTp'		=> SepaUtilities::SEQUENCE_TYPE_RECURRING,
 	'cdtr'		=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
 	'iban'		=> 'FR2030003000502379126724C76',
-	'bic'		=> 'ACCLFRP1XXX',
 	'ci'		=> 'FR53ZZZ05112443226'
 ]);
 ```
@@ -59,7 +58,6 @@ $directDebitCollection->addPayment([
 	'instdAmt' 	=> '15.0000',
 	'mndtId' 	=> 'M512346588NL',
 	'dtOfSgntr'	=> '2016-06-09',
-	'bic' 		=> 'NOTAVAIL',
 	'dbtr' 		=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
 	'iban' 		=> 'NL24ABNA8214484995'
 ]);

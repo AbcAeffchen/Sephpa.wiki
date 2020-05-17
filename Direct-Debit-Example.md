@@ -11,23 +11,23 @@ $directDebitFile = new AbcAeffchen\Sephpa\SephpaDirectDebit(
 );
 
 $directDebitCollection = $directDebitFile->addCollection([
-		'pmtInfId'		=> 'B325562255',
-		'lclInstrm'		=> AbcAeffchen\SepaUtilities\SepaUtilities::LOCAL_INSTRUMENT_CORE_DIRECT_DEBIT,
-		'seqTp'			=> AbcAeffchen\SepaUtilities\SepaUtilities::SEQUENCE_TYPE_RECURRING,
-		'cdtr'			=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
-		'iban'			=> 'FR2030003000502379126724C76',
-		'bic'			=> 'ACCLFRP1XXX',
-		'ci'			=> 'FR53ZZZ05112443226'
+	'pmtInfId'	=> 'B325562255',
+	'lclInstrm'	=> AbcAeffchen\SepaUtilities\SepaUtilities::LOCAL_INSTRUMENT_CORE_DIRECT_DEBIT,
+	'seqTp'		=> AbcAeffchen\SepaUtilities\SepaUtilities::SEQUENCE_TYPE_RECURRING,
+	'cdtr'		=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
+	'iban'		=> 'FR2030003000502379126724C76',
+	'bic'		=> 'ACCLFRP1XXX',
+	'ci'		=> 'FR53ZZZ05112443226'
 ]);
 
 $directDebitCollection->addPayment([
-	'pmtId'			=> '511244325',
-	'instdAmt'		=> '15.0000',
-	'mndtId'		=> 'M512346588NL',
-	'dtOfSgntr'		=> '2016-06-09',
-	'bic'			=> 'NOTAVAIL',
-	'dbtr'			=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
-	'iban'			=> 'NL24ABNA8214484995'
+	'pmtId'		=> '511244325',
+	'instdAmt'	=> '15.0000',
+	'mndtId'	=> 'M512346588NL',
+	'dtOfSgntr'	=> '2016-06-09',
+	'bic'		=> 'NOTAVAIL',
+	'dbtr'		=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
+	'iban'		=> 'NL24ABNA8214484995'
 ]);
 
 $directDebitFile->store(__DIR__);

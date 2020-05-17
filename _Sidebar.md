@@ -4,6 +4,7 @@
 * [Supported file versions](https://github.com/AbcAeffchen/Sephpa/wiki/Supported-file-versions)
 * [Requirements](https://github.com/AbcAeffchen/Sephpa/wiki/Requirements)
 * [Installation](https://github.com/AbcAeffchen/Sephpa/wiki/Installation)
+* [Resources](https://github.com/AbcAeffchen/Sephpa/wiki/Resources)
 
 ## Creating SEPA files
 

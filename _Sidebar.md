@@ -10,3 +10,7 @@
 * [Resources](https://github.com/AbcAeffchen/Sephpa/wiki/Resources)
 * [Credit Transfer](https://github.com/AbcAeffchen/Sephpa/wiki/Credit-transfer)
 * [Direct Debit](https://github.com/AbcAeffchen/Sephpa/wiki/Direct-debit)
+
+## Examples
+
+* [Direct Debit](https://github.com/AbcAeffchen/Sephpa/wiki/Direct-Debit-Example)

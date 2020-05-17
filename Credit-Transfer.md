@@ -1,7 +1,7 @@
 ## Sephpa object
 
 ```php
-$directDebitFile = new SephpaCreditTransfer(
+$creditTransferFile = new SephpaCreditTransfer(
 	'Crédit Société S.A.', 
 	'2004180913-325562255',
 	SephpaCreditTransfer::SEPA_PAIN_001_001_03
@@ -47,11 +47,11 @@ $creditTransferCollection = $creditTransferFile->addCollection([
 ## Payment data
 
 ```php
-$directDebitCollection->addPayment([
-	'pmtId' 	=> '511244325',
-	'instdAmt' 	=> '15.0000',
-	'cdtr' 		=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
-	'iban' 		=> 'NL24ABNA8214484995'
+$creditTransferCollection->addPayment([
+	'pmtId'		=> '664995832',
+	'instdAmt'	=> '12.0000',
+	'cdtr'		=> 'Emma Neumann, Leopoldstraße 51, 13127 Berlin Buchholz',
+	'iban'		=> 'DE58500105174167164256'
 ]);
 ```
 

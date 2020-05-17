@@ -61,14 +61,15 @@ $directDebitCollection->addPayment([
 |:----------|:-----------------------|
 | pmtId     | Payment Identification |
 | instdAmt  | Instructed Amount      |
-| cdtr      | Creditor               |
 | iban      | IBAN                   |
+| cdtr      | Creditor               |
 
 ### Optional parameters
 
 | Parameter | Description            |
 |:----------|:-----------------------|
 | bic       | BIC                    |
+| ultmtDbtr | Ultimate Debtor        |
 | ultmtCdtr | Ultimate Creditor      |
-| purp      | Purpose                |
 | rmtInf    | Remittance Information |
+| purp      | Purpose                |

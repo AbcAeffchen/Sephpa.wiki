@@ -1,55 +1,95 @@
-Direct debits work the same way as credit transfers, but they have little different inputs.
+## Sephpa object
 
 ```php
 $directDebitFile = new SephpaDirectDebit(
-	'Initiator Name', 
-	'MessageID-1235', 
-	SephpaDirectDebit::SEPA_PAIN_008_002_02
+	'Crédit Société S.A.', 
+	'2004180913-325562255',
+	SephpaDirectDebit::SEPA_PAIN_008_001_02
 );
-
-$directDebitCollection = $directDebitFile->addCollection([
-
-	// required information about the creditor
-	'pmtInfId'      => 'PaymentID-1235',        // ID of the payment collection
-	'lclInstrm'     => SepaUtilities::LOCAL_INSTRUMENT_CORE_DIRECT_DEBIT,
-	'seqTp'         => SepaUtilities::SEQUENCE_TYPE_RECURRING,
-	'cdtr'          => 'Name of Creditor',      // (max 70 characters)
-	'iban'          => 'DE87200500001234567890',// IBAN of the Creditor
-	'bic'           => 'BELADEBEXXX',           // BIC of the Creditor
-	'ci'            => 'DE98ZZZ09999999999',    // Creditor-Identifier
-	
-	// optional
-	'ccy'           => 'EUR',                   // Currency. Default is 'EUR'
-	'btchBookg'     => 'true',                  // BatchBooking, only 'true' or 'false'
-	//'ctgyPurp'      => ,                      // Do not use this if you not know how. For further information read the SEPA documentation
-	'ultmtCdtr'     => 'Ultimate Creditor Name',// just an information, this do not affect the payment (max 70 characters)
-	'reqdColltnDt'  => '2013-11-25'             // Requested Collection Date: YYYY-MM-DD
-]);
-
-$directDebitCollection->addPayment([
-	
-	// required information about the debtor
-	'pmtId'         => 'TransferID-1235-1',     // ID of the payment (EndToEndId)
-	'instdAmt'      => 2.34,                    // amount
-	'mndtId'        => 'Mandate-Id',            // Mandate ID
-	'dtOfSgntr'     => '2010-04-12',            // Date of signature
-	'bic'           => 'BELADEBEXXX',           // BIC of the Debtor
-	'dbtr'          => 'Name of Debtor',        // (max 70 characters)
-	'iban'          => 'DE87200500001234567890',// IBAN of the Debtor
-	
-	// optional
-	'amdmntInd'     => 'false',                 // Did the mandate change
-	'elctrncSgntr'  => 'test',                  // do not use this if there is a paper-based mandate
-	'ultmtDbtr'     => 'Ultimate Debtor Name',  // just an information, this do not affect the payment (max 70 characters)
-	//'purp'        => ,                        // Do not use this if you not know how. For further information read the SEPA documentation
-	'rmtInf'        => 'Remittance Information',// unstructured information about the remittance (max 140 characters)
-	// only use this if 'amdmntInd' is 'true'. at least one must be used
-	'orgnlMndtId'           => 'Original-Mandat-ID',
-	'orgnlCdtrSchmeId_nm'   => 'Creditor-Identifier Name',
-	'orgnlCdtrSchmeId_id'   => 'DE98AAA09999999999',
-	'orgnlDbtrAcct_iban'    => 'DE87200500001234567890',// Original Debtor Account
-	'orgnlDbtrAgt'          => 'SMNDA'          // only 'SMNDA' allowed if used
-]);
 ```
 
-> Note: With pain.008.001.02 the key orgnlDbtrAgt is no longer available. It got replaced with orgnlDbtrAgt_bic and you can input the old BIC. But in general it looks like you just can omit both orgnlDbtrAcct_iban and orgnlDbtrAgt_bic and it should work.
+### Mandatory / Required parameters
+
+| Parameter     | Description                   |
+|:--------------|:------------------------------|
+| InitgPty / Nm | Initiating Party / Name       |
+| MsgId         | Message Identification        |
+| -             | ISO 20022 XML Message version |
+
+## Payment collection
+
+```php
+$directDebitCollection = $directDebitFile->addCollection(
+	array(
+		'pmtInfId'		=> 'B325562255',
+		'lclInstrm'		=> SepaUtilities::LOCAL_INSTRUMENT_CORE_DIRECT_DEBIT,
+		'seqTp'			=> SepaUtilities::SEQUENCE_TYPE_RECURRING,
+		'cdtr'			=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
+		'iban'			=> 'FR2030003000502379126724C76',
+		'bic'			=> 'ACCLFRP1XXX',
+		'ci'			=> 'FR53ZZZ05112443226'
+	)
+);
+```
+
+### Mandatory / Required parameters
+
+| Parameter | Description                        |
+|:----------|:-----------------------------------|
+| pmtInfId  | Payment Information Identification |
+| lclInstrm | Local Instrument                   |
+| seqTp     | Sequence Type                      |
+| cdtr      | Creditor                           |
+| iban      | IBAN                               |
+| ci        | Creditor Identifier                |
+
+### Optional parameters
+
+| Parameter    | Description               |
+|:-------------|:--------------------------|
+| bic          | BIC                       |
+| ccy          | Currency                  |
+| btchBookg    | Batch Booking             |
+| ultmtCdtr    | Ultimate Creditor         |
+| reqdColltnDt | Requested Collection Date |
+
+## Payment data
+
+```php
+$directDebitCollection->addPayment(
+	array(
+		'pmtId' 		=> '511244325',
+		'instdAmt' 		=> '15.0000',
+		'mndtId' 		=> 'M512346588NL',
+		'dtOfSgntr' 	=> '2016-06-09',
+		'bic' 			=> 'NOTAVAIL',
+		'dbtr' 			=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
+		'iban' 			=> 'NL24ABNA8214484995'
+	)
+);
+```
+
+### Mandatory / Required parameters
+
+| Parameter | Description            |
+|:----------|:-----------------------|
+| pmtId     | Payment Identification |
+| instdAmt  | Instructed Amount      |
+| mndtId    | Mandate Identification |
+| dtOfSgntr | Date Of Signature      |
+| dbtr      | Debtor                 |
+| iban      | IBAN                   |
+
+### Optional parameters
+
+| Parameter           | Description                                              |
+|:--------------------|:---------------------------------------------------------|
+| bic                 | BIC                                                      |
+| amdmntInd           | Amendment Indicator                                      |
+| ultmtDbtr           | Ultimate Debtor                                          |
+| rmtInf              | Remittance Information                                   |
+| orgnlMndtId         | Original Mandate Identification                          |
+| orgnlCdtrSchmeId_nm | Original Creditor Scheme Identification / Name           |
+| orgnlCdtrSchmeId_id | Original Creditor Scheme Identification / Identification |
+| orgnlDbtrAcct_iban  | Original Debtor Account / IBAN                           |
+| orgnlDbtrAgt        | Original Debtor Agent                                    |

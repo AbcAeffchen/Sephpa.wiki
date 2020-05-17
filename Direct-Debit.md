@@ -21,13 +21,13 @@ $directDebitFile = new SephpaDirectDebit(
 ```php
 $directDebitCollection = $directDebitFile->addCollection(
 	array(
-		'pmtInfId'		=> 'B325562255',
-		'lclInstrm'		=> SepaUtilities::LOCAL_INSTRUMENT_CORE_DIRECT_DEBIT,
-		'seqTp'			=> SepaUtilities::SEQUENCE_TYPE_RECURRING,
-		'cdtr'			=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
-		'iban'			=> 'FR2030003000502379126724C76',
-		'bic'			=> 'ACCLFRP1XXX',
-		'ci'			=> 'FR53ZZZ05112443226'
+		'pmtInfId'	=> 'B325562255',
+		'lclInstrm'	=> SepaUtilities::LOCAL_INSTRUMENT_CORE_DIRECT_DEBIT,
+		'seqTp'		=> SepaUtilities::SEQUENCE_TYPE_RECURRING,
+		'cdtr'		=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
+		'iban'		=> 'FR2030003000502379126724C76',
+		'bic'		=> 'ACCLFRP1XXX',
+		'ci'		=> 'FR53ZZZ05112443226'
 	)
 );
 ```
@@ -58,13 +58,13 @@ $directDebitCollection = $directDebitFile->addCollection(
 ```php
 $directDebitCollection->addPayment(
 	array(
-		'pmtId' 		=> '511244325',
-		'instdAmt' 		=> '15.0000',
-		'mndtId' 		=> 'M512346588NL',
-		'dtOfSgntr' 	=> '2016-06-09',
-		'bic' 			=> 'NOTAVAIL',
-		'dbtr' 			=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
-		'iban' 			=> 'NL24ABNA8214484995'
+		'pmtId' 	=> '511244325',
+		'instdAmt' 	=> '15.0000',
+		'mndtId' 	=> 'M512346588NL',
+		'dtOfSgntr' => '2016-06-09',
+		'bic' 		=> 'NOTAVAIL',
+		'dbtr' 		=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
+		'iban' 		=> 'NL24ABNA8214484995'
 	)
 );
 ```

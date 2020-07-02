@@ -1,11 +1,13 @@
 ## Composer
 
+It is highly recommended to use Composer as it manages everything for you.
+
 Just add:
 
 ```js
 {
     "require": {
-        "abcaeffchen/sephpa": "~2.0.0"
+        "abcaeffchen/sephpa": "^2.0"
     }
 }
 ```

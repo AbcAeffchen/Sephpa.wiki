@@ -8,8 +8,10 @@
 ## Creating SEPA files
 
 * [Resources](https://github.com/AbcAeffchen/Sephpa/wiki/Resources)
+* [Basic Usage](https://github.com/AbcAeffchen/Sephpa/wiki/Basic-usage)
 * [Credit Transfer](https://github.com/AbcAeffchen/Sephpa/wiki/Credit-transfer)
 * [Direct Debit](https://github.com/AbcAeffchen/Sephpa/wiki/Direct-debit)
+* [Multi File](https://github.com/AbcAeffchen/Sephpa/wiki/Multi-file)
 
 ## Examples
 

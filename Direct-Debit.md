@@ -46,20 +46,20 @@ The function `addCollection` takes an array of key-value pairs.
 
 ### Available keys
 
-| Parameter (_optional_) | Type [Default] | Description *#Note*                |
-|:-----------------------|:---------------|:-----------------------------------|
-| **pmtInfId**           | string         | Payment Information Identification |
-| **lclInstrm**          | int            | Local Instrument                   |
-| **seqTp**              | int            | Sequence Type                      |
-| **cdtr**               | string         | Creditor Information               |
-| **iban**               | string         | IBAN                               |
-| **bic**                | string         | BIC *#1*                           |
-| **ci**                 | string         | Creditor Identifier                |
-| *ccy*                  | string [EUR]   | Currency                           |
-| *btchBookg*            | string         | Batch Booking                      |
-| *ctgyPurp*             | string         | Category Purpose                   |
-| *ultmtCdtr*            | string         | Ultimate Creditor                  |
-| *reqdColltnDt*         | string         | Requested Collection Date *#2*     |
+| Parameter (* *optional*) | Type [Default] | Description *[Note]*                 |
+|:-------------------------|:---------------|:-------------------------------------|
+| **pmtInfId**             | string         | Payment Information Identification   |
+| **lclInstrm**            | int            | Local Instrument                     |
+| **seqTp**                | int            | Sequence Type                        |
+| **cdtr**                 | string         | Creditor Information                 |
+| **iban**                 | string         | IBAN                                 |
+| **bic**                  | string         | BIC *[Note 1]*                       |
+| **ci**                   | string         | Creditor Identifier                  |
+| * *ccy*                  | string [EUR]   | Currency                             |
+| * *btchBookg*            | string         | Batch Booking                        |
+| * *ctgyPurp*             | string         | Category Purpose                     |
+| * *ultmtCdtr*            | string         | Ultimate Creditor                    |
+| * *reqdColltnDt*         | string         | Requested Collection Date *[Note 2]* |
 
 **Notes**
 
@@ -84,25 +84,25 @@ The function `addPayment` takes an array of key-value pairs.
 
 ### Available keys
 
-| Parameter (_optional_) | Type [Default] | Description *#Note*                                      |
-|:-----------------------|:---------------|:---------------------------------------------------------|
-| **pmtId**              | string         | Payment Identification                                   |
-| **instdAmt**           | float / string | Instructed Amount *#1*                                   |
-| **mndtId**             | string         | Mandate Identification                                   |
-| **dtOfSgntr**          | string         | Date Of Signature                                        |
-| **bic**                | string         | BIC *#2*                                                 |
-| **dbtr**               | string         | Debtor Information                                       |
-| **iban**               | string         | IBAN                                                     |
-| *amdmntInd*            | string         | Amendment Indicator                                      |
-| *orgnlMndtId*          | string         | Original Mandate Identification                          |
-| *orgnlCdtrSchmeId_nm*  | string         | Original Creditor Scheme Identification / Name           |
-| *orgnlCdtrSchmeId_id*  | string         | Original Creditor Scheme Identification / Identification |
-| *orgnlDbtrAcct_iban*   | string         | Original Debtor Account / IBAN                           |
-| *orgnlDbtrAgt*         | string         | Original Debtor Agent                                    |
-| *elctrncSgntr*         | string         | Electronic Signature                                     |
-| *ultmtDbtr*            | string         | Ultimate Debtor                                          |
-| *purp*                 | string         | Purpose                                                  |
-| *rmtInf*               | string         | Remittance Information                                   |
+| Parameter (* *optional*) | Type [Default] | Description *[Note]*                                     |
+|:-------------------------|:---------------|:---------------------------------------------------------|
+| **pmtId**                | string         | Payment Identification                                   |
+| **instdAmt**             | float / string | Instructed Amount *[Note 1]*                             |
+| **mndtId**               | string         | Mandate Identification                                   |
+| **dtOfSgntr**            | string         | Date Of Signature                                        |
+| **bic**                  | string         | BIC *[Note 2]*                                           |
+| **dbtr**                 | string         | Debtor Information                                       |
+| **iban**                 | string         | IBAN                                                     |
+| * *amdmntInd*            | string         | Amendment Indicator                                      |
+| * *orgnlMndtId*          | string         | Original Mandate Identification                          |
+| * *orgnlCdtrSchmeId_nm*  | string         | Original Creditor Scheme Identification / Name           |
+| * *orgnlCdtrSchmeId_id*  | string         | Original Creditor Scheme Identification / Identification |
+| * *orgnlDbtrAcct_iban*   | string         | Original Debtor Account / IBAN                           |
+| * *orgnlDbtrAgt*         | string         | Original Debtor Agent                                    |
+| * *elctrncSgntr*         | string         | Electronic Signature                                     |
+| * *ultmtDbtr*            | string         | Ultimate Debtor                                          |
+| * *purp*                 | string         | Purpose                                                  |
+| * *rmtInf*               | string         | Remittance Information                                   |
 
 **Notes**
 

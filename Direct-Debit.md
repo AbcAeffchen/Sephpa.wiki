@@ -10,14 +10,14 @@ $directDebitFile = new SephpaDirectDebit(
 
 ### Parameters
 
-| Parameter (_optional_) | Type [Default] | Description *#Note*                |
-|:-----------------------|:---------------|:-----------------------------------|
-| **initgPty**           | string         | Initiating Party / Name            |
-| **msgId**              | string         | Message Identification             |
-| **version**            | int            | ISO 20022 XML Message Version *#1* |
-| _orgId_                | array []       | Organization Identifier *#2*       |
-| _initgPtyId_           | string [null]  | Initiating Party ID *#3*           |
-| _checkAndSanitize_     | bool [true]    | Input Validation *#4*              |
+| Parameter (* optional) | Type [Default] | Description *#Note*                    |
+|:-----------------------|:---------------|:---------------------------------------|
+| **initgPty**           | string         | Initiating Party / Name                |
+| **msgId**              | string         | Message Identification                 |
+| **version**            | int            | ISO 20022 XML Message Version *Note 1* |
+| * *orgId*              | array []       | Organization Identifier *Note 2*       |
+| * *initgPtyId*         | string [null]  | Initiating Party ID *Note 3*           |
+| * *checkAndSanitize*   | bool [true]    | Input Validation *Note 4*              |
 
 **Notes**
 

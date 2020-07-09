@@ -1,89 +1,110 @@
-## Sephpa object
+## Creating a Sephpa object
 
 ```php
 $directDebitFile = new SephpaDirectDebit(
-	'Crédit Société S.A.', 
-	'2004180913-325562255',
-	SephpaDirectDebit::SEPA_PAIN_008_001_02
+	'<Initiating Party / Name>', 
+	'<Message Identification>',
+	<ISO 20022 XML Message Version>
 );
 ```
 
-### Mandatory / Required parameters
+### Parameters
 
-| Parameter     | Description                   |
-|:--------------|:------------------------------|
-| InitgPty / Nm | Initiating Party / Name       |
-| MsgId         | Message Identification        |
-| -             | ISO 20022 XML Message version |
+| Parameter (_optional_) | Type [Default] | Description *#Note*                |
+|:-----------------------|:---------------|:-----------------------------------|
+| **initgPty**           | string         | Initiating Party / Name            |
+| **msgId**              | string         | Message Identification             |
+| **version**            | int            | ISO 20022 XML Message Version *#1* |
+| _orgId_                | array []       | Organization Identifier *#2*       |
+| _initgPtyId_           | string [null]  | Initiating Party ID *#3*           |
+| _checkAndSanitize_     | bool [true]    | Input Validation *#4*              |
 
-## Payment collection
+**Notes**
+
+1. Only use the `SephpaDirectDebit::SEPA_PAIN_008_*` constants.
+2. **It is recommended not to use this.** If used, the array must have a at least one of the keys: 
+	- `id` (an Identifier of the organization)
+	- `bob` (A BIC or BEI that identifies the organization).
+3. **Only use if you know for what it is for.**
+4. You can turn this off if you are confident that your inputs are well formed e.g. if you sanitized them before storing them in your database.
+
+## Getting a payment collection
 
 ```php
 $directDebitCollection = $directDebitFile->addCollection([
-	'pmtInfId'	=> 'B325562255',
-	'lclInstrm'	=> SepaUtilities::LOCAL_INSTRUMENT_CORE_DIRECT_DEBIT,
-	'seqTp'		=> SepaUtilities::SEQUENCE_TYPE_RECURRING,
-	'cdtr'		=> 'Crédit Société S.A., 83 cours Roosevelt, 13009 Marseille',
-	'iban'		=> 'FR2030003000502379126724C76',
-	'ci'		=> 'FR53ZZZ05112443226'
+	'pmtInfId'	=> '<Payment Information Identification>',
+	'lclInstrm'	=> <Local Instrument>,
+	'seqTp'		=> <Sequence Type>,
+	'cdtr'		=> '<Creditor Information>',
+	'iban'		=> '<IBAN>',
+	'bic'		=> '<BIC>',
+	'ci'		=> '<Creditor Identifier>'
 ]);
 ```
 
-### Mandatory / Required parameters
+The function `addCollection` takes an array of key-value pairs.
 
-| Parameter | Description                        |
-|:----------|:-----------------------------------|
-| pmtInfId  | Payment Information Identification |
-| lclInstrm | Local Instrument                   |
-| seqTp     | Sequence Type                      |
-| cdtr      | Creditor                           |
-| iban      | IBAN                               |
-| ci        | Creditor Identifier                |
+### Available keys
 
-### Optional parameters
+| Parameter (_optional_) | Type [Default] | Description *#Note*                |
+|:-----------------------|:---------------|:-----------------------------------|
+| **pmtInfId**           | string         | Payment Information Identification |
+| **lclInstrm**          | int            | Local Instrument                   |
+| **seqTp**              | int            | Sequence Type                      |
+| **cdtr**               | string         | Creditor Information               |
+| **iban**               | string         | IBAN                               |
+| **bic**                | string         | BIC *#1*                           |
+| **ci**                 | string         | Creditor Identifier                |
+| *ccy*                  | string [EUR]   | Currency                           |
+| *btchBookg*            | string         | Batch Booking                      |
+| *ctgyPurp*             | string         | Category Purpose                   |
+| *ultmtCdtr*            | string         | Ultimate Creditor                  |
+| *reqdColltnDt*         | string         | Requested Collection Date *#2*     |
 
-| Parameter    | Description               |
-|:-------------|:--------------------------|
-| bic          | BIC                       |
-| ccy          | Currency                  |
-| btchBookg    | Batch Booking             |
-| ultmtCdtr    | Ultimate Creditor         |
-| reqdColltnDt | Requested Collection Date |
+**Notes**
 
-## Payment data
+1. The BIC is not required for version `pain.008.001.02.austrian.003`.
+2. If requested date is omitted, current processing date is used.
+
+## Adding payments
 
 ```php
 $directDebitCollection->addPayment([
-	'pmtId' 	=> '511244325',
-	'instdAmt' 	=> '15.0000',
-	'mndtId' 	=> 'M512346588NL',
-	'dtOfSgntr'	=> '2016-06-09',
-	'dbtr' 		=> 'Danique Aaldenberg, Boerhaavelaan 7, 2500 DL Den Haag',
-	'iban' 		=> 'NL24ABNA8214484995'
+	'pmtId'		=> '<Payment Identification>',
+	'instdAmt'	=> '<Instructed Amount>',
+	'mndtId' 	=> '<Mandate Identification>',
+	'dtOfSgntr'	=> '<Date Of Signature>',
+	'bic'		=> '<BIC>',
+	'dbtr'		=> '<Debtor Information>',
+	'iban'		=> '<IBAN>'
 ]);
 ```
 
-### Mandatory / Required parameters
+The function `addPayment` takes an array of key-value pairs.
 
-| Parameter | Description            |
-|:----------|:-----------------------|
-| pmtId     | Payment Identification |
-| instdAmt  | Instructed Amount      |
-| mndtId    | Mandate Identification |
-| dtOfSgntr | Date Of Signature      |
-| dbtr      | Debtor                 |
-| iban      | IBAN                   |
+### Available keys
 
-### Optional parameters
+| Parameter (_optional_) | Type [Default] | Description *#Note*                                      |
+|:-----------------------|:---------------|:---------------------------------------------------------|
+| **pmtId**              | string         | Payment Identification                                   |
+| **instdAmt**           | float / string | Instructed Amount *#1*                                   |
+| **mndtId**             | string         | Mandate Identification                                   |
+| **dtOfSgntr**          | string         | Date Of Signature                                        |
+| **bic**                | string         | BIC *#2*                                                 |
+| **dbtr**               | string         | Debtor Information                                       |
+| **iban**               | string         | IBAN                                                     |
+| *amdmntInd*            | string         | Amendment Indicator                                      |
+| *orgnlMndtId*          | string         | Original Mandate Identification                          |
+| *orgnlCdtrSchmeId_nm*  | string         | Original Creditor Scheme Identification / Name           |
+| *orgnlCdtrSchmeId_id*  | string         | Original Creditor Scheme Identification / Identification |
+| *orgnlDbtrAcct_iban*   | string         | Original Debtor Account / IBAN                           |
+| *orgnlDbtrAgt*         | string         | Original Debtor Agent                                    |
+| *elctrncSgntr*         | string         | Electronic Signature                                     |
+| *ultmtDbtr*            | string         | Ultimate Debtor                                          |
+| *purp*                 | string         | Purpose                                                  |
+| *rmtInf*               | string         | Remittance Information                                   |
 
-| Parameter           | Description                                              |
-|:--------------------|:---------------------------------------------------------|
-| bic                 | BIC                                                      |
-| amdmntInd           | Amendment Indicator                                      |
-| ultmtDbtr           | Ultimate Debtor                                          |
-| rmtInf              | Remittance Information                                   |
-| orgnlMndtId         | Original Mandate Identification                          |
-| orgnlCdtrSchmeId_nm | Original Creditor Scheme Identification / Name           |
-| orgnlCdtrSchmeId_id | Original Creditor Scheme Identification / Identification |
-| orgnlDbtrAcct_iban  | Original Debtor Account / IBAN                           |
-| orgnlDbtrAgt        | Original Debtor Agent                                    |
+**Notes**
+
+1. A string must be able to be interpreted as a float. One is allowed to use both `,` and `.` as decimal point.
+2. The BIC is not required for version `pain.008.001.02.austrian.003`.

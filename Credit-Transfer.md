@@ -10,14 +10,14 @@ $creditTransferFile = new SephpaCreditTransfer(
 
 ### Parameters
 
-| Parameter (*optional*) | Type [Default] | Description *#Note*                |
-|:-----------------------|:---------------|:-----------------------------------|
-| **initgPty**           | string         | Initiating Party / Name            |
-| **msgId**              | string         | Message Identification             |
-| **version**            | int            | ISO 20022 XML Message Version *#1* |
-| *orgId*                | array []       | Organization Identifier *#2*       |
-| *initgPtyId*           | string [null]  | Initiating Party ID *#3*           |
-| *checkAndSanitize*     | bool [true]    | Input Validation *#4*              |
+| Parameter (* *optional*) | Type [Default] | Description *[Note]*                     |
+|:-------------------------|:---------------|:-----------------------------------------|
+| **initgPty**             | string         | Initiating Party / Name                  |
+| **msgId**                | string         | Message Identification                   |
+| **version**              | int            | ISO 20022 XML Message Version *[Note 1]* |
+| * *orgId*                | array []       | Organization Identifier *[Note 2]*       |
+| * *initgPtyId*           | string [null]  | Initiating Party ID *[Note 3]*           |
+| * *checkAndSanitize*     | bool [true]    | Input Validation *[Note 4]*              |
 
 **Notes**
 
@@ -42,17 +42,17 @@ The function `addCollection` takes an array of key-value pairs.
 
 ### Available keys
 
-| Parameter (*optional*) | Type [Default] | Description *#Note*                |
-|:-----------------------|:---------------|:-----------------------------------|
-| **pmtInfId**           | string         | Payment Information Identification |
-| **dbtr**               | string         | Debtor Information                 |
-| **iban**               | string         | IBAN                               |
-| *bic*                  | string         | BIC *#1*                           |
-| *ccy*                  | string [EUR]   | Currency                           |
-| *btchBookg*            | string         | Batch Booking                      |
-| *ctgyPurp*             | string         | Category Purpose                   |
-| *reqdExctnDt*          | string         | Requested Execution Date *#2*      |
-| *ultmtDbtr*            | string         | Ultimate Debtor                    |
+| Parameter (* *optional*) | Type [Default] | Description *[Note]*                |
+|:-------------------------|:---------------|:------------------------------------|
+| **pmtInfId**             | string         | Payment Information Identification  |
+| **dbtr**                 | string         | Debtor Information                  |
+| **iban**                 | string         | IBAN                                |
+| * *bic*                  | string         | BIC *[Note 1]*                      |
+| * *ccy*                  | string [EUR]   | Currency                            |
+| * *btchBookg*            | string         | Batch Booking                       |
+| * *ctgyPurp*             | string         | Category Purpose                    |
+| * *reqdExctnDt*          | string         | Requested Execution Date *[Note 2]* |
+| * *ultmtDbtr*            | string         | Ultimate Debtor                     |
 
 **Notes**
 
@@ -74,18 +74,18 @@ The function `addPayment` takes an array of key-value pairs.
 
 ### Available keys
 
-| Parameter (*optional*) | Type [Default] | Description *#Note*              |
-|:-----------------------|:---------------|:---------------------------------|
-| **pmtId**              | string         | Payment Identification           |
-| **instdAmt**           | float / string | Instructed Amount *#1*           |
-| **iban**               | string         | IBAN                             |
-| **cdtr**               | string         | Creditor Information             |
-| *bic*                  | string         | BIC *#2*                         |
-| *ultmtCdtr*            | string         | Ultimate Creditor                |
-| *purp*                 | string         | Purpose                          |
-| *rmtInf*               | string         | Remittance Information           |
-| *ultmtDbtr*            | string         | Ultimate Debtor                  |
-| *ultmtDbtrId*          | string         | Ultimate Debtor / Identification |
+| Parameter (* *optional*) | Type [Default] | Description *[Note]*             |
+|:-------------------------|:---------------|:---------------------------------|
+| **pmtId**                | string         | Payment Identification           |
+| **instdAmt**             | float / string | Instructed Amount *[Note 1]*     |
+| **iban**                 | string         | IBAN                             |
+| **cdtr**                 | string         | Creditor Information             |
+| * *bic*                  | string         | BIC *[Note 2]*                   |
+| * *ultmtCdtr*            | string         | Ultimate Creditor                |
+| * *purp*                 | string         | Purpose                          |
+| * *rmtInf*               | string         | Remittance Information           |
+| * *ultmtDbtr*            | string         | Ultimate Debtor                  |
+| * *ultmtDbtrId*          | string         | Ultimate Debtor / Identification |
 
 **Notes**
 

@@ -53,11 +53,15 @@ The function `addCollection` takes an array of key-value pairs.
 | * *ctgyPurp*             | string         | Category Purpose                    |
 | * *reqdExctnDt*          | string         | Requested Execution Date *[Note 2]* |
 | * *ultmtDbtr*            | string         | Ultimate Debtor                     |
+| * *dbtrPstlAdr*          | array          | Debtor Postal Address *[Note 3]*    |
 
 **Notes**
 
 1. The BIC is only required for version `pain.001.002.03` but not for `pain.001.001.03` and `pain.001.003.03`.
 2. If requested date is omitted, current processing date is used.
+3. This array supports two keys: 
+    - `ctry` (string): Tow-letter country code (upper case).
+    - `adrLine` (string|array): A string or an array of at most two strings.
 
 ## Adding payments
 

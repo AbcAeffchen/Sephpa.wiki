@@ -50,16 +50,17 @@ The function `addCollection` takes an array of key-value pairs.
 | *bic*                    | string         | BIC *[1]*                           |
 | *ccy*                    | string [EUR]   | Currency                            |
 | *btchBookg*              | string         | Batch Booking                       |
-| *ctgyPurp*               | string         | Category Purpose                    |
-| *reqdExctnDt*            | string         | Requested Execution Date *[2]*      |
+| *ctgyPurp*               | string         | Category Purpose *[2]*              |
+| *reqdExctnDt*            | string         | Requested Execution Date *[3]*      |
 | *ultmtDbtr*              | string         | Ultimate Debtor                     |
-| *dbtrPstlAdr*            | array          | Debtor Postal Address *[3]*         |
+| *dbtrPstlAdr*            | array          | Debtor Postal Address *[4]*         |
 
 **Notes**
 
 1. The BIC is only required for version `pain.001.002.03` but not for `pain.001.001.03` and `pain.001.003.03`.
-2. If requested date is omitted, current processing date is used.
-3. This array supports two keys: 
+2. `ctgyPurp` is supposed to be one out of a list of 4-letter codes. 
+3. If requested date is omitted, current processing date is used.
+4. This array supports two keys: 
     - `ctry` (string): Tow-letter country code (upper case).
     - `adrLine` (string|array): A string or an array of at most two strings.
 
@@ -95,4 +96,4 @@ The function `addPayment` takes an array of key-value pairs.
 
 1. A string must be able to be interpreted as a float. One is allowed to use both `,` and `.` as decimal point.
 2. The BIC is only required for version `pain.001.002.03` but not for `pain.001.001.03` and `pain.001.003.03`.
-3. `Purpose` is supposed to be one out of a list of 4-letter codes. 
+3. `purp` is supposed to be one out of a list of 4-letter codes. 

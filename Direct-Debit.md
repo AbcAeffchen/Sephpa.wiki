@@ -10,14 +10,14 @@ $directDebitFile = new SephpaDirectDebit(
 
 ### Parameters
 
-| Parameter (* *optional*) | Type [Default] | Description *[Note]*                     |
-|:-------------------------|:---------------|:-----------------------------------------|
-| **initgPty**             | string         | Initiating Party / Name                  |
-| **msgId**                | string         | Message Identification                   |
-| **version**              | int            | ISO 20022 XML Message Version *[Note 1]* |
-| * *orgId*                | array []       | Organization Identifier *[Note 2]*       |
-| * *initgPtyId*           | string [null]  | Initiating Party ID *[Note 3]*           |
-| * *checkAndSanitize*     | bool [true]    | Input Validation *[Note 4]*              |
+| Parameter (*optional*)   | Type [Default] | Description *[Note]*                |
+|:-------------------------|:---------------|:------------------------------------|
+| **initgPty**             | string         | Initiating Party / Name             |
+| **msgId**                | string         | Message Identification              |
+| **version**              | int            | ISO 20022 XML Message Version *[1]* |
+| *orgId*                  | array []       | Organization Identifier *[2]*       |
+| *initgPtyId*             | string [null]  | Initiating Party ID *[3]*           |
+| *checkAndSanitize*       | bool [true]    | Input Validation *[4]*              |
 
 **Notes**
 
@@ -46,20 +46,20 @@ The function `addCollection` takes an array of key-value pairs.
 
 ### Available keys
 
-| Parameter (* *optional*) | Type [Default] | Description *[Note]*                 |
+| Parameter (*optional*)   | Type [Default] | Description *[Note]*                 |
 |:-------------------------|:---------------|:-------------------------------------|
 | **pmtInfId**             | string         | Payment Information Identification   |
 | **lclInstrm**            | int            | Local Instrument                     |
 | **seqTp**                | int            | Sequence Type                        |
 | **cdtr**                 | string         | Creditor Information                 |
 | **iban**                 | string         | IBAN                                 |
-| **bic**                  | string         | BIC *[Note 1]*                       |
+| **bic**                  | string         | BIC *[1]*                            |
 | **ci**                   | string         | Creditor Identifier                  |
-| * *ccy*                  | string [EUR]   | Currency                             |
-| * *btchBookg*            | string         | Batch Booking                        |
-| * *ctgyPurp*             | string         | Category Purpose                     |
-| * *ultmtCdtr*            | string         | Ultimate Creditor                    |
-| * *reqdColltnDt*         | string         | Requested Collection Date *[Note 2]* |
+| *ccy*                    | string [EUR]   | Currency                             |
+| *btchBookg*              | string         | Batch Booking                        |
+| *ctgyPurp*               | string         | Category Purpose                     |
+| *ultmtCdtr*              | string         | Ultimate Creditor                    |
+| *reqdColltnDt*           | string         | Requested Collection Date *[2]*      |
 
 **Notes**
 
@@ -84,27 +84,32 @@ The function `addPayment` takes an array of key-value pairs.
 
 ### Available keys
 
-| Parameter (* *optional*) | Type [Default] | Description *[Note]*                                     |
-|:-------------------------|:---------------|:---------------------------------------------------------|
-| **pmtId**                | string         | Payment Identification                                   |
-| **instdAmt**             | float / string | Instructed Amount *[Note 1]*                             |
-| **mndtId**               | string         | Mandate Identification                                   |
-| **dtOfSgntr**            | string         | Date Of Signature                                        |
-| **bic**                  | string         | BIC *[Note 2]*                                           |
-| **dbtr**                 | string         | Debtor Information                                       |
-| **iban**                 | string         | IBAN                                                     |
-| * *amdmntInd*            | string         | Amendment Indicator                                      |
-| * *orgnlMndtId*          | string         | Original Mandate Identification                          |
-| * *orgnlCdtrSchmeId_nm*  | string         | Original Creditor Scheme Identification / Name           |
-| * *orgnlCdtrSchmeId_id*  | string         | Original Creditor Scheme Identification / Identification |
-| * *orgnlDbtrAcct_iban*   | string         | Original Debtor Account / IBAN                           |
-| * *orgnlDbtrAgt*         | string         | Original Debtor Agent                                    |
-| * *elctrncSgntr*         | string         | Electronic Signature                                     |
-| * *ultmtDbtr*            | string         | Ultimate Debtor                                          |
-| * *purp*                 | string         | Purpose                                                  |
-| * *rmtInf*               | string         | Remittance Information                                   |
+| Parameter (*optional*) | Type [Default] | Description *[Note]*                                           |
+|:-----------------------|:---------------|:---------------------------------------------------------------|
+| **pmtId**              | string         | Payment Identification                                         |
+| **instdAmt**           | float / string | Instructed Amount *[1]*                                        |
+| **mndtId**             | string         | Mandate Identification                                         |
+| **dtOfSgntr**          | string         | Date Of Signature                                              |
+| **bic**                | string         | BIC *[2]*                                                      |
+| **dbtr**               | string         | Debtor Information                                             |
+| **iban**               | string         | IBAN                                                           |
+| *amdmntInd*            | 'true'/'false' | Amendment Indicator                                            |
+| *orgnlMndtId*          | string         | Original Mandate Identification                                |
+| *orgnlCdtrSchmeId_nm*  | string         | Original Creditor Scheme Identification / Name *[3]*           |
+| *orgnlCdtrSchmeId_id*  | string         | Original Creditor Scheme Identification / Identification *[3]* | 
+| *orgnlDbtrAcct_iban*   | string         | Original Debtor Account / IBAN                                 |
+| *orgnlDbtrAgt*         | string         | Original Debtor Agent [4]                                      |
+| *orgnlDbtrAgt_bic*     | string         | Original Debtor Agent [5]                                      |
+| *elctrncSgntr*         | string         | Electronic Signature                                           |
+| *ultmtDbtr*            | string         | Ultimate Debtor                                                |
+| *purp*                 | string         | Purpose *[6]*                                                  |
+| *rmtInf*               | string         | Remittance Information                                         |
 
 **Notes**
 
 1. A string must be able to be interpreted as a float. One is allowed to use both `,` and `.` as decimal point.
 2. The BIC is not required for version `pain.008.001.02.austrian.003`.
+3. `amdmntInd` needs to be `'true'` in order to use this key.
+4. Only for pain.008.003.02, pain.008.002.02, and pain.008.001.02.austrian.003
+5. Only for pain.008.001.02 (not pain.008.001.02.austrian.003)
+6. `purp` is supposed to be one out of a list of 4-letter codes.

@@ -28,6 +28,7 @@ $directDebitFile = new SephpaDirectDebit(
 3. **Only use if you know for what it is for.**
 4. You can turn this off if you are confident that your inputs are well formed e.g. if you sanitized them before storing them in your database.
 
+
 ## Getting a payment collection
 
 ```php
@@ -60,11 +61,15 @@ The function `addCollection` takes an array of key-value pairs.
 | *ctgyPurp*               | string         | Category Purpose                     |
 | *ultmtCdtr*              | string         | Ultimate Creditor                    |
 | *reqdColltnDt*           | string         | Requested Collection Date *[2]*      |
+| *pstlAdr*                | array          | Creditor Postal Address *[3]*        |
 
 **Notes**
 
 1. The BIC is not required for version `pain.008.001.02.austrian.003`.
 2. If requested date is omitted, current processing date is used.
+3. This array supports two keys: 
+    - `ctry` (string): Tow-letter country code (upper case).
+    - `adrLine` (string|array): A string or an array of at most two strings.
 
 ## Adding payments
 
@@ -104,6 +109,7 @@ The function `addPayment` takes an array of key-value pairs.
 | *ultmtDbtr*            | string         | Ultimate Debtor                                                |
 | *purp*                 | string         | Purpose *[6]*                                                  |
 | *rmtInf*               | string         | Remittance Information                                         |
+| *pstlAdr*              | array          | Debtor Postal Address *[7]*                                    |
 
 **Notes**
 
@@ -113,3 +119,6 @@ The function `addPayment` takes an array of key-value pairs.
 4. Only for pain.008.003.02, pain.008.002.02, and pain.008.001.02.austrian.003
 5. Only for pain.008.001.02 (not pain.008.001.02.austrian.003)
 6. `purp` is supposed to be one out of a list of 4-letter codes.
+7. This array supports two keys: 
+    - `ctry` (string): Tow-letter country code (upper case).
+    - `adrLine` (string|array): A string or an array of at most two strings.

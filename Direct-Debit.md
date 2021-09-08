@@ -25,6 +25,7 @@ $directDebitFile = new SephpaDirectDebit(
 2. **It is recommended not to use this.** If used, the array must have a at least one of the keys: 
 	- `id` (an Identifier of the organization)
 	- `bob` (A BIC or BEI that identifies the organization).
+        - `scheme_name`: max. 35 characters. Is not supported by version pain.008.001.02.austrian.003.
 3. **Only use if you know for what it is for.**
 4. You can turn this off if you are confident that your inputs are well formed e.g. if you sanitized them before storing them in your database.
 

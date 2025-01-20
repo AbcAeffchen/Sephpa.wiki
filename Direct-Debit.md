@@ -68,9 +68,7 @@ The function `addCollection` takes an array of key-value pairs.
 
 1. The BIC is not required for version `pain.008.001.02.austrian.003`.
 2. If requested date is omitted, current processing date is used.
-3. This array supports two keys: 
-    - `ctry` (string): Tow-letter country code (upper case).
-    - `adrLine` (string|array): A string or an array of at most two strings.
+3. You can find the supported keys [here](https://github.com/AbcAeffchen/Sephpa/wiki/Postal-Address). 
 
 ## Adding payments
 
@@ -120,6 +118,4 @@ The function `addPayment` takes an array of key-value pairs.
 4. Only for pain.008.003.02, pain.008.002.02, and pain.008.001.02.austrian.003
 5. Only for pain.008.001.02 (not pain.008.001.02.austrian.003)
 6. `purp` is supposed to be one out of a list of 4-letter codes.
-7. This array supports two keys: 
-    - `ctry` (string): Tow-letter country code (upper case).
-    - `adrLine` (string|array): A string or an array of at most two strings.
+7. You can find the supported keys [here](https://github.com/AbcAeffchen/Sephpa/wiki/Postal-Address). 

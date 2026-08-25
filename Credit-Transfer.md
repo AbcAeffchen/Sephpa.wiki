@@ -53,6 +53,7 @@ The function `addCollection` takes an array of key-value pairs.
 | *btchBookg*              | string         | Batch Booking                       |
 | *ctgyPurp*               | string         | Category Purpose *[2]*              |
 | *reqdExctnDt*            | string         | Requested Execution Date *[3]*      |
+| *reqdExctnDtTm*          | string         | Requested Execution Date and Time *[3]*      |
 | *ultmtDbtr*              | string         | Ultimate Debtor                     |
 | *pstlAdr*                | array          | Debtor Postal Address *[4]*         |
 
@@ -60,7 +61,7 @@ The function `addCollection` takes an array of key-value pairs.
 
 1. The BIC is only required for version `pain.001.002.03` but not for `pain.001.001.03` and `pain.001.003.03`.
 2. `ctgyPurp` is supposed to be one out of a list of 4-letter codes. 
-3. If requested date is omitted, current processing date is used.
+3. `reqdExctnDtTm` has priority over `reqdExctnDt`. Only use one of them. If both are omitted, current processing date is used. It is recommended **not** to use `reqdExctnDtTm`.
 4. You can find the supported keys [here](https://github.com/AbcAeffchen/Sephpa/wiki/Postal-Address). 
 
 ## Adding payments
